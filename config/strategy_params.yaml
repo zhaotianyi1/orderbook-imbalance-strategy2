@@ -1,0 +1,138 @@
+# Order Book Imbalance Momentum Strategy Parameters
+
+strategy:
+  name: "OrderBookImbalanceMomentum"
+  version: "1.0.0"
+  author: "Strategy Studio User"
+  
+# ===========================================
+# Core Strategy Parameters
+# ===========================================
+
+signal_generation:
+  # Order book depth (number of levels to analyze)
+  book_depth: 5
+  
+  # Rolling window size for imbalance (number of ticks)
+  imbalance_window: 20
+  
+  # Signal trigger threshold (standard deviations)
+  signal_threshold: 1.5
+  
+  # Required consecutive ticks for signal confirmation
+  confirmation_ticks: 3
+  
+  # Minimum volatility threshold (filter low volatility environments)
+  min_volatility: 0.0001
+
+# ===========================================
+# Execution Parameters
+# ===========================================
+
+execution:
+  # Take profit target (in ticks)
+  target_ticks: 2.0
+  
+  # Stop loss limit (in ticks)
+  max_loss_ticks: 3.0
+  
+  # Maximum holding time (seconds)
+  max_hold_seconds: 30
+  
+  # Order type: market, limit, smart
+  entry_order_type: "market"
+  
+  # Limit order offset (ticks, only for limit mode)
+  limit_offset_ticks: 0
+
+# ===========================================
+# Risk Management Parameters
+# ===========================================
+
+risk_management:
+  # Maximum position size (contracts)
+  max_position: 100
+  
+  # Risk per trade as fraction of account (0.2%)
+  account_risk_per_trade: 0.002
+  
+  # Maximum daily loss limit (dollars)
+  max_daily_loss: 5000.0
+  
+  # Maximum spread (ticks, do not trade if exceeded)
+  max_spread_ticks: 5
+  
+  # Emergency flatten trigger conditions
+  emergency_flatten:
+    # Position loss threshold percentage
+    loss_threshold_pct: 0.05
+    # Consecutive losing trades
+    consecutive_losses: 5
+
+# ===========================================
+# Backtest Configuration
+# ===========================================
+
+backtest:
+  # Initial capital
+  initial_capital: 1000000.0
+  
+  # Transaction costs
+  transaction_cost:
+    # Fixed cost per trade (dollars)
+    fixed_cost: 0.50
+    # Slippage (ticks)
+    slippage_ticks: 0.5
+    
+  # Backtest time range
+  start_date: "2021-11-05"
+  end_date: "2021-11-05"
+  
+  # Trading symbols
+  symbols:
+    - "SPY"
+
+# ===========================================
+# Debug and Logging
+# ===========================================
+
+debug:
+  # Enable debug mode
+  enabled: true
+  
+  # Log level: DEBUG, INFO, WARNING, ERROR
+  log_level: "INFO"
+  
+  # Output detailed signal calculation process
+  verbose_signals: false
+  
+  # Log order book snapshots for each tick
+  log_order_book: false
+
+# ===========================================
+# Parameter Optimization Ranges (for grid search)
+# ===========================================
+
+optimization:
+  signal_threshold:
+    min: 1.0
+    max: 2.5
+    step: 0.25
+    
+  confirmation_ticks:
+    values: [2, 3, 4, 5]
+    
+  target_ticks:
+    min: 1.0
+    max: 4.0
+    step: 0.5
+    
+  max_loss_ticks:
+    min: 2.0
+    max: 5.0
+    step: 0.5
+    
+  imbalance_window:
+    values: [10, 20, 30, 50]
+
+
